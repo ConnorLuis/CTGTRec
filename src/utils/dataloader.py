@@ -130,6 +130,15 @@ class TrainDataLoader(AbstractDataLoader):
             self.sample_func = self._get_non_neg_sample
 
         self._get_history_items_u()
+        if config['use_neg_sampling'] and not self.use_full_sampling:
+            # The rejection sampler draws only from items seen in training.
+            # Small datasets can have a user with no possible negative.
+            for user, history in self.history_items_per_u.items():
+                if len(history) == self.all_item_len:
+                    raise ValueError(
+                        f"Cannot sample a negative for user {user}: all "
+                        f"{self.all_item_len} training items are in their history."
+                    )
         self.neighborhood_loss_required = config['use_neighborhood_loss']
         if self.neighborhood_loss_required:
             self.history_users_per_i = {}

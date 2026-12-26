@@ -14,7 +14,6 @@ import os
 from logging import getLogger
 from time import time
 
-import matplotlib.pyplot as plt
 import torch
 import torch.optim as optim
 from torch.nn.utils.clip_grad import clip_grad_norm_
@@ -444,6 +443,8 @@ class Trainer(AbstractTrainer):
         )
 
     def plot_train_loss(self, show=True, save_path=None):
+        import matplotlib.pyplot as plt
+
         epochs = sorted(self.train_loss_dict)
         values = [
             float(self.train_loss_dict[epoch])

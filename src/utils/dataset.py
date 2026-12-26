@@ -9,13 +9,8 @@ Data pre-processing
 ##########################
 """
 from logging import getLogger
-from collections import Counter
 import os
 import pandas as pd
-import numpy as np
-import torch
-from utils.data_utils import (ImageResize, ImagePad, image_to_tensor, load_decompress_img_from_lmdb_value)
-import lmdb
 
 
 class RecDataset(object):
@@ -103,6 +98,10 @@ class RecDataset(object):
     def __len__(self):
         return len(self.df)
 
+    @property
+    def inter_num(self):
+        return len(self)
+
     def __getitem__(self, idx):
         # Series result
         return self.df.iloc[idx]
@@ -112,7 +111,6 @@ class RecDataset(object):
 
     def __str__(self):
         info = [self.dataset_name]
-        self.inter_num = len(self.df)
         uni_u = pd.unique(self.df[self.uid_field])
         uni_i = pd.unique(self.df[self.iid_field])
         tmp_user_num, tmp_item_num = 0, 0

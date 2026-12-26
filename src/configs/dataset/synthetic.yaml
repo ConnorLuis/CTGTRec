@@ -1,0 +1,13 @@
+# Tiny CPU example only. See examples/cpu_demo.py for data generation.
+USER_ID_FIELD: userID
+ITEM_ID_FIELD: itemID
+TIME_FIELD: timestamp
+inter_file_name: synthetic_temporal.inter
+vision_feature_file: image_feat.npy
+text_feature_file: text_feat.npy
+
+use_gpu: false
+epochs: 2
+train_batch_size: 16
+eval_batch_size: 4
+save_recommended_topk: true

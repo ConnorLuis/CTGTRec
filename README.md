@@ -2,20 +2,49 @@
 
 [![CI](https://github.com/ConnorLuis/CTGTRec/actions/workflows/ci.yml/badge.svg)](https://github.com/ConnorLuis/CTGTRec/actions/workflows/ci.yml)
 
-Official research implementation of **CTGTRec: Continuous-Time Graph Learning and Item-Trend-Aware Score Calibration for Multimodal Recommendation**.
+**CTGTRec ranks items using a user's interaction history, visual and text features,
+and changes in item popularity over time.** This repository contains the research
+implementation, data preparation scripts, and evaluation code for four datasets.
 
-CTGTRec combines:
+[Run on CPU](#try-it-on-cpu) · [中文上手指南](docs/QUICKSTART.zh-CN.md) ·
+[Paper results](#main-results) · [Reproduce experiments](docs/RUNNING.md) ·
+[Contribute](CONTRIBUTING.md)
 
-1. a **continuous-time weighted user-item graph** for time-sensitive collaborative propagation;
-2. a **frozen multimodal item-item graph** for visual and textual semantic propagation;
-3. a **train-only item temporal trend** added during full-ranking inference.
+## Try it on CPU
 
-> **Publication status.** The manuscript title, venue, DOI, affiliation, and final
-> bibliographic metadata have not yet been finalized. The `Citation` section
-> therefore provides a temporary manuscript citation that should be updated
-> after publication.
+From the repository root in a fresh Python 3.12 environment on Linux or Windows,
+run the following commands. The example generates its own inputs and uses the
+same training and evaluation code as the research experiments. No dataset
+download, CUDA, or PyTorch Geometric is needed.
+
+```bash
+python -m pip install -r requirements-ci.txt
+python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+python -m examples.cpu_demo
+```
+
+The [example](examples/cpu_demo.py) creates 8 users, 32 items, and two feature
+matrices. It splits 64 interactions into **48 training, 8 validation and 8 test**
+rows, builds the graph and trains for two epochs per seed. Look for
+`CPU demo complete: 3 seeds on synthetic data.` at the end.
+
+Each run creates a fresh folder under `results/cpu-demo-*/`. Inspect these files
+inside that folder.
+
+| To see | Open |
+| --- | --- |
+| How the 48 training edges were weighted | `data/synthetic/continuous_time_adj/ct_adj_manifest.json` |
+| Which items each user was recommended | `rankings/` (one tab-separated file per seed) |
+| Metrics and selected checkpoints | `results/ctgtrec/synthetic/combo_000/summary.json` |
+
+The synthetic scores only check that the pipeline runs. For the manuscript
+numbers, follow the [dataset setup](data/README.md) and [experiment guide](docs/RUNNING.md).
 
 ## Method at a Glance
+
+CTGTRec combines a time-weighted user–item graph with a frozen item graph
+built from visual and text features. At ranking time, it adjusts each item's
+score using the change in its share of interactions in a recent training window.
 
 ```text
 Timestamped train interactions
@@ -60,7 +89,7 @@ final_score(u, i)
 
 It does not participate in graph propagation, the BPR loss, or backpropagation.
 
-## Reproducibility Guarantees
+## Evaluation Protocol
 
 The public pipeline enforces the following protocol:
 
@@ -93,61 +122,15 @@ The repository writes full-precision per-seed results and aggregate mean/sample
 standard deviation files. The main table above shows the rounded means used in
 the manuscript.
 
-## Repository Structure
+## Project Guide
 
-```text
-CTGTRec/
-├── README.md
-├── LICENSE
-├── NOTICE
-├── THIRD_PARTY_NOTICES.md
-├── CITATION.cff
-├── requirements.txt
-├── requirements-preprocessing.txt
-│
-├── data/
-│   └── README.md
-│
-├── docs/
-│   └── RUNNING.md
-│
-├── preprocessing/
-│   ├── README.md
-│   ├── build_temporal_split_inter.py
-│   ├── build_continuous_time_adj.py
-│   └── raw/
-│       ├── README.md
-│       ├── build_interactions.py
-│       ├── split_interactions.py
-│       ├── reindex_amazon_metadata.py
-│       └── encode_amazon_features.py
-│
-└── src/
-    ├── main.py
-    ├── common/
-    │   └── trainer.py
-    ├── configs/
-    │   ├── overall.yaml
-    │   ├── dataset/
-    │   ├── model/
-    │   └── final/ctgtrec/
-    ├── models/
-    │   ├── ctgtrec.py
-    │   └── baseline implementations
-    └── utils/
-        ├── configurator.py
-        ├── quick_start.py
-        └── topk_evaluator.py
-```
-
-Key documentation:
-
-- [Environment, commands, and output files](docs/RUNNING.md)
-- [Automated tests and continuous integration](docs/TESTING.md)
-- [Dataset download and placement](data/README.md)
-- [Temporal split and continuous-time graph preprocessing](preprocessing/README.md)
-- [Raw Amazon preprocessing](preprocessing/raw/README.md)
-- [Final CTGTRec configurations](src/configs/final/ctgtrec/README.md)
+| Task | Start here |
+| --- | --- |
+| Trace a prediction | [Model](src/models/ctgtrec.py) and [trend formula](src/configs/final/ctgtrec/README.md) |
+| Inspect checkpoint selection | [Trainer](src/common/trainer.py) and [multi-seed runner](src/utils/quick_start.py) |
+| Run checks or report a problem | [Tests and CI](docs/TESTING.md) and [contributing guide](CONTRIBUTING.md) |
+| Prepare benchmark data | [Downloads](data/README.md), [temporal preprocessing](preprocessing/README.md) and [raw Amazon data](preprocessing/raw/README.md) |
+| Reproduce experiments | [Running guide](docs/RUNNING.md) and [fixed configurations](src/configs/final/ctgtrec/README.md) |
 
 ## Environment
 
@@ -298,7 +281,8 @@ normalized graph is used for no-dropout training and full-ranking evaluation.
 
 ## Quick Start
 
-All commands are run from the repository root.
+Run these commands from the repository root after preparing the benchmark data.
+For an example with generated data, see [Try it on CPU](#try-it-on-cpu).
 
 Check the resolved configuration without loading data:
 
@@ -415,7 +399,7 @@ papers, and any upstream repositories listed in
 
 ## Citation
 
-The final venue and DOI are not yet available. Until the publication metadata
+The manuscript title and bibliographic details are provisional. The venue and DOI are pending. Until the publication metadata
 is finalized, cite the manuscript and software as follows:
 
 ```bibtex

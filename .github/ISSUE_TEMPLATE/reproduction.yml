@@ -1,0 +1,41 @@
+name: Reproduction problem
+description: Report a setup, data preparation, training or ranking problem.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please redact local paths, credentials and personal information. Use
+        synthetic inputs instead of attaching private data or checkpoints.
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where does it fail?
+      options:
+        - Installation or CPU example
+        - Temporal split or graph construction
+        - Training or checkpoint selection
+        - Ranking or metrics
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the commit, OS, Python and PyTorch versions, and CPU or GPU.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal steps and inputs
+      description: Include the exact command and dataset name. Can you reproduce it with python -m examples.cpu_demo?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened and what did you expect?
+      description: Include the smallest relevant error excerpt or a metric comparison.
+    validations:
+      required: true

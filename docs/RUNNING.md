@@ -2,6 +2,10 @@
 
 All public commands are intended to be executed from the repository root.
 
+To check training and ranking with generated data, start with the
+[CPU example](../README.md#try-it-on-cpu). The steps below describe the
+full research environment.
+
 ## 1. Create the environment
 
 Reference interpreter:

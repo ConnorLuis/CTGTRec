@@ -227,9 +227,15 @@ class CTGTRec(GeneralRecommender):
                         )
                     )
                 try:
-                    item = int(float(row[item_col]))
+                    item_value = float(row[item_col])
                     timestamp = float(row[time_col])
-                    label = int(float(row[label_col]))
+                    label_value = float(row[label_col])
+                    # Accept "1.0" but never truncate a split label into
+                    # training or silently attribute a trend to another item.
+                    if not item_value.is_integer() or not label_value.is_integer():
+                        raise ValueError("Expected integer itemID and x_label.")
+                    item = int(item_value)
+                    label = int(label_value)
                 except ValueError as exc:
                     raise ValueError(
                         "Invalid itemID, timestamp, or x_label at {}:{}.".format(

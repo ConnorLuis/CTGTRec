@@ -41,11 +41,14 @@ features.
 
 ## Data Placement
 
-Place the downloaded datasets under this `data/` directory before running
-the preprocessing and training scripts.
+For example, start with `data/baby/baby.inter`, `image_feat.npy` and
+`text_feat.npy` in the same directory. The splitter reads the original
+tab-separated `.inter` file and produces `baby_temporal.inter`. The graph
+builder reads that output. See the [preprocessing guide](../preprocessing/README.md)
+for column names, mapping checks, and the time scale for each dataset.
 
-The exact directory structure and preprocessing commands will be described
-in the preprocessing documentation.
+To try the whole model without downloading data, run the
+[synthetic CPU example](../README.md#try-it-on-cpu) first.
 
 ## Data Split
 

@@ -14,7 +14,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 def test_all_python_sources_compile() -> None:
     sources = []
-    for directory in (PROJECT_ROOT / "preprocessing", PROJECT_ROOT / "src"):
+    for name in ("preprocessing", "src", "examples"):
+        directory = PROJECT_ROOT / name
         if directory.is_dir():
             sources.extend(directory.rglob("*.py"))
     assert sources
@@ -28,10 +29,10 @@ def test_all_yaml_and_citation_files_parse() -> None:
     if config_root.is_dir():
         yaml_files.extend(config_root.rglob("*.yaml"))
         yaml_files.extend(config_root.rglob("*.yml"))
-    workflow_root = PROJECT_ROOT / ".github" / "workflows"
-    if workflow_root.is_dir():
-        yaml_files.extend(workflow_root.rglob("*.yaml"))
-        yaml_files.extend(workflow_root.rglob("*.yml"))
+    github_root = PROJECT_ROOT / ".github"
+    if github_root.is_dir():
+        yaml_files.extend(github_root.rglob("*.yaml"))
+        yaml_files.extend(github_root.rglob("*.yml"))
     citation = PROJECT_ROOT / "CITATION.cff"
     if citation.is_file():
         yaml_files.append(citation)
