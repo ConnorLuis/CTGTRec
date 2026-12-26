@@ -70,7 +70,7 @@ The workflow is stored at:
 
 It runs on:
 
-- pushes to `main` and `cleanup/reproducibility`
+- pushes to any branch, including development branches before a pull request
 - pull requests
 - manual workflow dispatch.
 
@@ -83,8 +83,9 @@ The paper's reference experiment environment remains Python 3.10.20. Lightweight
 CI intentionally targets the Python 3.10 minor series rather than requiring that
 one exact patch build to be available for every hosted operating system.
 
-The workflow has read-only repository permissions and cancels older runs for the
-same ref when a newer commit is pushed.
+The workflow has read-only repository permissions. Runs for the same source
+repository and branch share a concurrency group, so a new run cancels an
+in-progress one. A fork's branch has its own group even if its name is identical.
 
 ## Delimiter policy
 
